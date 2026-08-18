@@ -1,0 +1,44 @@
+spring:
+  datasource:
+    url: jdbc:mysql://${DB_HOST}:${DB_PORT}/${DB_NAME}?useSSL=false&serverTimezone=UTC
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 52MB
+
+app:
+  pipeline:
+    url: ${PIPELINE_URL:http://127.0.0.1:8300}
+  frontend:
+    # URL frontend production (hash router) -> dùng sinh link giới thiệu /register?ref=...
+    url: ${APP_FRONTEND_URL:https://demo.lotusai.com.vn/#}
+  rate-limit:
+    capacity: 120
+    minutes: 1
+    trust-forwarded-headers: false
+    max-buckets: 10000
+  case-files:
+    max-bytes: 52428800
+  contract:
+    storage-path: ${CONTRACT_STORAGE_PATH:./storage/contracts}
+    max-upload-bytes: 52428800
+  ai:
+    max-attachment-bytes: 20971520
+  original-storage:
+    google-drive:
+      credentials-path: ${GOOGLE_DRIVE_CREDENTIALS_PATH:}
+      folder-id: ${GOOGLE_DRIVE_FOLDER_ID:}
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: ${JWT_EXPIRATION:86400000}

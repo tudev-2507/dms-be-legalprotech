@@ -1,0 +1,2 @@
+Summary for C:\Users\asus\Documents\Codex\2026-07-19\dev-6a5c10f9c36c8191a0f7f2d100c32c88-plugin-dev-6a5c10f9c36c8191a0f7f2d100c32c88\work\legalprotech-decompile-20260818\legalprotech-app-classes.jar
+Decompiled with CFR 0.152
